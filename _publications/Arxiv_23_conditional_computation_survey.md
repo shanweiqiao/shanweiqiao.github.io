@@ -1,11 +1,11 @@
 ---
 title: "A Survey on Conditional Computation"
 collection: publications
-category: conferences
+category: preprints
 permalink: /publication/Arxiv_23_conditional_computation_survey
 excerpt: 'Survey on research about early exit and mixture of expert.'
 date: 2023-09-17
-venue: 'Arxiv'
+venue: 'Technical report'
 paperurl: 'https://shanweiqiao.github.io/files/Arxiv_23_conditional_computation_survey.pdf'
 citation: 'Shan W, et al. A Survey on Conditional Computation[J]. 2023.'
 ---

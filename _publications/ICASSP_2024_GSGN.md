@@ -4,10 +4,10 @@ collection: publications
 category: conferences
 permalink: /publication/ICASSP_2024_GSGN
 excerpt: 'We propose a novel generalized feature fusion framework grounded in conditional computation, mitigates feature conflicts and bolsters model robustness to multi-view input features.'
-date: 2024-09-17
-venue: 'ICASSP IEEE'
+date: 2025-04-06
+venue: 'IEEE ICASSP'
 slidesurl: 'https://shanweiqiao.github.io/files/ICASSP2025-Slides.pdf'
-paperurl: 'https://shanweiqiao.github.io/files/ICASSP_2024_GSGN.pdf'
+paperurl: 'https://shanweiqiao.github.io/files/ICASSP_24_GSGN.pdf'
 citation: 'Shan W, Zhang Y, Han Y, et al. Optimizing Speech Multi-View Feature Fusion through Conditional Computation[C]//ICASSP 2025-2025 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP). IEEE, 2025: 1-5.'
 ---
 

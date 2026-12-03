@@ -1,12 +1,12 @@
 ---
-title: "Early exit is a natural capability in transformer-based models: An empirical study on early exit without joint optimization"
+title: "Early Exit Is a Natural Capability in Transformer-based Models: An Empirical Study on Early Exit without Joint Optimization"
 collection: publications
-category: conferences
+category: preprints
 permalink: /publication/Arxiv_23_early_exit_capability
 excerpt: 'We explore the possibility of LLMs EE without additional output layers and joint optimization.'
-date: 2023-09-17
-venue: 'Arxiv'
-paperurl: 'https://shanweiqiao.github.io/files/Arxiv_23_early_exit_capability.pdf'
+date: 2024-12-02
+venue: 'arXiv'
+paperurl: 'https://arxiv.org/pdf/2412.01455'
 citation: 'Shan W, Meng L, Zheng T, et al. Early exit is a natural capability in transformer-based models: An empirical study on early exit without joint optimization[J]. arXiv preprint arXiv:2412.01455, 2024.'
 ---
 
