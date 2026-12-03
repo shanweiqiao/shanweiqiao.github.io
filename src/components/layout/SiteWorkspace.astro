@@ -1,0 +1,56 @@
+---
+import WeatherPanel from './WeatherPanel.astro';
+import { languageText, sitePath } from '../../utils/site-language';
+
+const t = languageText(Astro.url.pathname);
+const isWeatherPage = /^(?:\/en)?\/weather\/?$/.test(sitePath(Astro.url.pathname));
+---
+
+<div class:list={['site-workspace', { 'only-content': isWeatherPage }]}>
+  {!isWeatherPage && <aside class="weather-rail" aria-label={t('时间与天气', 'Time and weather')}>
+    <WeatherPanel />
+  </aside>}
+  <div class="workspace-content"><slot /></div>
+</div>
+
+<style>
+  .site-workspace {
+    --workspace-rail-width: clamp(12rem, 16vw, 16rem);
+    box-sizing: border-box;
+    display: grid;
+    grid-template-areas: ". content weather";
+    grid-template-columns: var(--workspace-rail-width) minmax(0, 1fr) var(--workspace-rail-width);
+    align-items: start;
+    gap: .45rem;
+    width: min(100%, calc(var(--layout-shell-width, 72rem) + 34rem));
+    margin-inline: auto;
+    padding-inline: clamp(.75rem, 1.3vw, 1.4rem);
+  }
+  .workspace-content { grid-area: content; min-width: 0; }
+  .weather-rail {
+    grid-area: weather;
+    min-width: 0;
+    position: sticky;
+    z-index: 1;
+    top: 5rem;
+    margin-block-start: var(--layout-page-top, 2rem);
+  }
+  @media (max-width: 71.99rem) {
+    .site-workspace {
+      grid-template-areas: "weather" "content";
+      grid-template-columns: minmax(0, 1fr);
+      gap: .65rem;
+      padding-inline: 0;
+      padding-block-start: 4.8rem;
+    }
+    .site-workspace.only-content { grid-template-areas: "content"; }
+    .site-workspace .workspace-content > :global(main) { padding-block-start: 1.65rem; }
+    .weather-rail {
+      position: static;
+      justify-self: end;
+      width: min(16rem, calc(100% - 2 * var(--layout-page-gutter, .85rem)));
+      margin-block-start: .7rem;
+      margin-inline: var(--layout-page-gutter, .85rem);
+    }
+  }
+</style>

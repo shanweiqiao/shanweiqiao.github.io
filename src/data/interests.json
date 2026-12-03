@@ -1,0 +1,436 @@
+{
+  "sources": [
+    {
+      "id": "spaces",
+      "name": "科学空间 · 苏剑林",
+      "category": "learning",
+      "description": "深度学习、模型架构与数学推导",
+      "url": "https://spaces.ac.cn/",
+      "feed": "https://spaces.ac.cn/feed/",
+      "zone": "Asia/Shanghai"
+    },
+    {
+      "id": "lil-log",
+      "name": "Lil’Log · Lilian Weng",
+      "category": "learning",
+      "description": "大语言模型、强化学习与 AI 安全综述",
+      "url": "https://lilianweng.github.io/",
+      "feed": "https://lilianweng.github.io/index.xml",
+      "zone": "America/Los_Angeles"
+    },
+    {
+      "id": "ahead-of-ai",
+      "name": "Ahead of AI · Sebastian Raschka",
+      "category": "learning",
+      "description": "大模型架构、开源实现与论文解读",
+      "url": "https://magazine.sebastianraschka.com/",
+      "feed": "https://magazine.sebastianraschka.com/feed",
+      "zone": "America/Chicago"
+    },
+    {
+      "id": "jay-alammar",
+      "name": "Language Models & Co. · Jay Alammar",
+      "category": "learning",
+      "description": "用图解释 Transformer、语言模型与嵌入",
+      "url": "https://newsletter.languagemodels.co/",
+      "feed": "https://newsletter.languagemodels.co/feed",
+      "zone": "America/Toronto"
+    },
+    {
+      "id": "quanta",
+      "name": "Quanta Magazine · 物理栏目",
+      "category": "universe",
+      "description": "基础物理、宇宙学与数学的长篇报道",
+      "url": "https://www.quantamagazine.org/physics/",
+      "feed": "https://www.quantamagazine.org/physics/feed/",
+      "zone": "America/New_York"
+    },
+    {
+      "id": "one-universe",
+      "name": "One Universe at a Time · Brian Koberlein",
+      "category": "universe",
+      "description": "天文学、恒星、星系与宇宙学",
+      "url": "https://briankoberlein.com/",
+      "feed": "https://briankoberlein.com/index.xml",
+      "zone": "America/New_York"
+    },
+    {
+      "id": "tianbao",
+      "name": "Tianbao · 天宝",
+      "category": "street-dance",
+      "description": "Urban 编舞与课堂练习 · 作品检索",
+      "url": "https://search.bilibili.com/all?keyword=%E5%A4%A9%E5%AE%9D%E7%BC%96%E8%88%9E",
+      "links": [
+        {
+          "title": "《Throw a Fit》编舞检索",
+          "url": "https://search.bilibili.com/all?keyword=%E5%A4%A9%E5%AE%9D%E7%BC%96%E8%88%9E%20Throw%20a%20Fit"
+        },
+        {
+          "title": "《UNMB》片段 · 天宝编舞",
+          "url": "https://www.douyin.com/video/7689661039000588645"
+        }
+      ]
+    },
+    {
+      "id": "yebai",
+      "name": "野白",
+      "category": "street-dance",
+      "description": "Urban 编舞与课堂片段 · 作品检索",
+      "url": "https://search.bilibili.com/all?keyword=%E9%87%8E%E7%99%BD%E7%BC%96%E8%88%9E",
+      "links": [
+        {
+          "title": "《Only One》编舞课 · HeyGirls",
+          "url": "https://www.douyin.com/video/7701298591567250923"
+        },
+        {
+          "title": "《Amnesia》课堂片段",
+          "url": "https://www.douyin.com/video/7680602103899960164"
+        }
+      ]
+    },
+    {
+      "id": "feixian",
+      "name": "飞现",
+      "category": "street-dance",
+      "description": "飞现的 B 站主页、齐舞作品与翻跳",
+      "url": "https://space.bilibili.com/1023583262",
+      "links": [
+        {
+          "title": "《关于老师、关于校园、关于青春》齐舞",
+          "url": "https://www.bilibili.com/video/BV14g411q7sn/"
+        },
+        {
+          "title": "《风吹一夏》· 小孟编舞，飞现翻跳",
+          "url": "https://www.bilibili.com/video/BV12S4y1S7ob/"
+        }
+      ]
+    },
+    {
+      "id": "steezy",
+      "name": "STEEZY Blog",
+      "category": "street-dance",
+      "description": "街舞基本功、律动和独立练习",
+      "url": "https://www.steezy.co/blog",
+      "links": [
+        {
+          "title": "Hip Hop 入门 · 节拍、律动与动作",
+          "url": "https://www.steezy.co/posts/how-to-dance-hip-hop-for-beginners"
+        },
+        {
+          "title": "如何练基本功",
+          "url": "https://www.steezy.co/posts/how-to-train-your-foundation-fundamentals-2"
+        },
+        {
+          "title": "如何安排自己的练舞时间",
+          "url": "https://www.steezy.co/posts/how-to-practice-dancing"
+        }
+      ]
+    },
+    {
+      "id": "fhylin",
+      "name": "Fhylin 飞霖 · 街舞教学",
+      "category": "street-dance",
+      "description": "中文 Hip Hop 基础与身体运用",
+      "url": "https://space.bilibili.com/1507802217",
+      "links": [
+        {
+          "title": "Hip Hop 基础 · 跟着街舞片段练身体运用",
+          "url": "https://www.bilibili.com/video/BV1gT411w7CL/"
+        }
+      ]
+    },
+    {
+      "id": "one-million",
+      "name": "1MILLION Dance Studio",
+      "category": "street-dance",
+      "description": "首尔舞室的编舞、课堂与作品示范",
+      "url": "https://www.youtube.com/@1MILLION_Dance_Studio",
+      "links": [
+        {
+          "title": "浏览编舞与课堂视频",
+          "url": "https://www.youtube.com/@1MILLION_Dance_Studio/videos"
+        }
+      ]
+    },
+    {
+      "id": "danceusa",
+      "name": "Dance/USA · 舞者健康",
+      "category": "street-dance",
+      "description": "长期训练、交叉训练和舞者体能",
+      "url": "https://www.danceusa.org/informational-papers",
+      "links": [
+        {
+          "title": "舞者交叉训练视频",
+          "url": "https://www.danceusa.org/aboutthetaskforce/cross-training-workout-videos-for-dancers"
+        },
+        {
+          "title": "热身、补水与伤病预防 · NYU Harkness",
+          "url": "https://nyulangone.org/care-services/harkness-center-for-dance-injuries/dance-injury-prevention-programs"
+        }
+      ]
+    },
+    {
+      "id": "ace-exercises",
+      "name": "ACE 动作库",
+      "category": "fitness",
+      "description": "按身体部位、器械和难度查动作与示范",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/",
+      "links": [
+        {
+          "title": "初学者动作库",
+          "url": "https://www.acefitness.org/resources/everyone/exercise-library/experience/beginner/"
+        },
+        {
+          "title": "徒手动作库",
+          "url": "https://www.acefitness.org/resources/everyone/exercise-library/equipment/no-equipment/"
+        }
+      ]
+    },
+    {
+      "id": "stronglifts",
+      "name": "Stronglifts · 5×5",
+      "category": "fitness",
+      "description": "入门杠铃力量训练计划、每周安排和进阶方式",
+      "url": "https://stronglifts.com/stronglifts-5x5/",
+      "links": [
+        {
+          "title": "快速开始 · 训练 A / B",
+          "url": "https://stronglifts.com/stronglifts-5x5/workout-program/"
+        },
+        {
+          "title": "训练记录表",
+          "url": "https://stronglifts.com/spreadsheet/stronglifts-5x5/"
+        }
+      ]
+    },
+    {
+      "id": "stronger-by-science",
+      "name": "Stronger by Science",
+      "category": "fitness",
+      "description": "力量训练、增肌与训练量研究解读",
+      "url": "https://www.strongerbyscience.com/",
+      "feed": "https://www.strongerbyscience.com/feed/",
+      "zone": "America/New_York",
+      "links": [
+        {
+          "title": "系统力量训练指南",
+          "url": "https://www.strongerbyscience.com/complete-strength-training-guide/"
+        }
+      ]
+    },
+    {
+      "id": "acsm-strength",
+      "name": "ACSM · 力量训练指南",
+      "category": "fitness",
+      "description": "美国运动医学会的成人抗阻训练立场文件",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41843416/",
+      "links": [
+        {
+          "title": "五个训练计划要点 · 图解 PDF",
+          "url": "https://acsm.org/wp-content/uploads/2026/03/Resistance-Training-Position-Stand-infographic.pdf"
+        }
+      ]
+    },
+    {
+      "id": "meal-prep-manual",
+      "name": "The Meal Prep Manual",
+      "category": "fitness",
+      "description": "可批量备餐的食谱，标注份量与营养信息",
+      "url": "https://mealprepmanual.com/",
+      "feed": "https://mealprepmanual.com/feed/",
+      "zone": "America/Chicago",
+      "links": [
+        {
+          "title": "按食材和菜式找健身餐",
+          "url": "https://mealprepmanual.com/recipes/"
+        },
+        {
+          "title": "示例 · 青柠鸡肉饭碗",
+          "url": "https://mealprepmanual.com/sriracha-lime-chicken-bowls/"
+        }
+      ]
+    },
+    {
+      "id": "mofan",
+      "name": "莫烦 Python",
+      "category": "courses",
+      "description": "Python、机器学习与 PyTorch 中文实操",
+      "url": "https://mofanpy.com/",
+      "links": [
+        {
+          "title": "交互式学 Python",
+          "url": "https://mofanpy.com/tutorials/python-basic/interactive-python/"
+        },
+        {
+          "title": "PyTorch 教程",
+          "url": "https://mofanpy.com/tutorials/machine-learning/torch/"
+        },
+        {
+          "title": "自然语言处理教程",
+          "url": "https://mofanpy.com/tutorials/machine-learning/nlp/"
+        }
+      ]
+    },
+    {
+      "id": "hylee",
+      "name": "李宏毅 · 台大课程",
+      "category": "courses",
+      "description": "机器学习、生成式 AI 与深度学习公开课",
+      "url": "https://speech.ee.ntu.edu.tw/~hylee/index.php",
+      "type": "courses",
+      "zone": "Asia/Taipei"
+    }
+  ],
+  "catalog": {
+    "spaces": [
+      {
+        "title": "如何让GDN2更稳定一些？（二）",
+        "url": "https://spaces.ac.cn/archives/12029",
+        "date": "2026-12-02"
+      },
+      {
+        "title": "Bytepiece 0.8.0：更高效的Unigram Tokenizer",
+        "url": "https://spaces.ac.cn/archives/12024",
+        "date": "2026-11-28"
+      },
+      {
+        "title": "Muon背后的优化理论：1. 全量、随机与动量",
+        "url": "https://spaces.ac.cn/archives/12014",
+        "date": "2026-11-23"
+      }
+    ],
+    "lil-log": [
+      {
+        "title": "Harness Engineering for Self-Improvement",
+        "url": "https://lilianweng.github.io/posts/2026-07-04-harness/",
+        "date": "2026-07-03"
+      },
+      {
+        "title": "Scaling Laws, Carefully",
+        "url": "https://lilianweng.github.io/posts/2026-06-24-scaling-laws/",
+        "date": "2026-06-23"
+      },
+      {
+        "title": "Why We Think",
+        "url": "https://lilianweng.github.io/posts/2025-05-01-thinking/",
+        "date": "2025-04-30"
+      }
+    ],
+    "ahead-of-ai": [
+      {
+        "title": "Understanding Positional Embeddings in Modern LLMs",
+        "url": "https://magazine.sebastianraschka.com/p/understanding-positional-embeddings",
+        "date": "2026-11-15"
+      },
+      {
+        "title": "Building Reasoning Models from the Ground Up: A Full Video Course",
+        "url": "https://magazine.sebastianraschka.com/p/building-reasoning-models",
+        "date": "2026-10-24"
+      },
+      {
+        "title": "Language Models for Text Classification: From Bag-of-Words to Jev",
+        "url": "https://magazine.sebastianraschka.com/p/classifier-history-and-jev",
+        "date": "2026-09-29"
+      }
+    ],
+    "jay-alammar": [
+      {
+        "title": "Our new book on AI agents is out, and it hit #1",
+        "url": "https://newsletter.languagemodels.co/p/our-new-book-on-ai-agents-is-out",
+        "date": "2026-11-16"
+      },
+      {
+        "title": "Inside NeurIPS 2025: The Year’s AI Research, Mapped",
+        "url": "https://newsletter.languagemodels.co/p/the-illustrated-neurips-2025-a-visual",
+        "date": "2025-11-03"
+      },
+      {
+        "title": "The Illustrated GPT-OSS",
+        "url": "https://newsletter.languagemodels.co/p/the-illustrated-gpt-oss",
+        "date": "2025-08-19"
+      }
+    ],
+    "quanta": [
+      {
+        "title": "Novel Experiments Expand the Hunt for ‘Ultralight’ Dark Matter",
+        "url": "https://www.quantamagazine.org/novel-experiments-expand-the-hunt-for-ultralight-dark-matter-20261125/",
+        "date": "2026-11-25"
+      },
+      {
+        "title": "What Makes Up the Cosmos? A 20-Year Survey Hints That Something Is Missing.",
+        "url": "https://www.quantamagazine.org/what-makes-up-the-cosmos-a-20-year-survey-hints-that-something-is-missing-20261116/",
+        "date": "2026-11-16"
+      },
+      {
+        "title": "A Strange Quantum Theorem Has Killed Einstein’s Reality",
+        "url": "https://www.quantamagazine.org/a-strange-quantum-theorem-has-killed-einsteins-reality-20261106/",
+        "date": "2026-11-06"
+      }
+    ],
+    "one-universe": [
+      {
+        "title": "Pumped Up Kicks",
+        "url": "https://briankoberlein.com/blog/pumped-up-kicks/",
+        "date": "2026-11-16"
+      },
+      {
+        "title": "Shadows of Betelgeuse",
+        "url": "https://briankoberlein.com/blog/shadows-of-betelgeuse/",
+        "date": "2026-10-27"
+      },
+      {
+        "title": "From Small Things",
+        "url": "https://briankoberlein.com/blog/from-small-things/",
+        "date": "2026-10-20"
+      }
+    ],
+    "stronger-by-science": [
+      {
+        "title": "Is the Correlation Between Hypertrophy and Strength Gains Stronger Than We Realized?",
+        "url": "https://www.strongerbyscience.com/correlation-strength-hypertrophy/",
+        "date": "2026-06-11"
+      },
+      {
+        "title": "Hold Still: What Does the Evidence Actually Say About Isometric Training for Strength and Hypertrophy?",
+        "url": "https://www.strongerbyscience.com/isometric-training/",
+        "date": "2026-04-23"
+      },
+      {
+        "title": "High volume vs high intensity: which builds more muscle?",
+        "url": "https://www.strongerbyscience.com/high-volume-vs-high-intensity/",
+        "date": "2025-12-31"
+      }
+    ],
+    "meal-prep-manual": [
+      {
+        "title": "Big Boy Korean BBQ Beef Bowls",
+        "url": "https://mealprepmanual.com/big-boy-korean-bbq-beef-bowls/",
+        "date": "2026-11-14"
+      },
+      {
+        "title": "Mediterranean Spiced Beef",
+        "url": "https://mealprepmanual.com/mediterranean-spiced-beef/",
+        "date": "2026-10-17"
+      },
+      {
+        "title": "Broccoli Cheddar Rice",
+        "url": "https://mealprepmanual.com/broccoli-cheddar-rice/",
+        "date": "2026-07-31"
+      }
+    ],
+    "hylee": [
+      {
+        "title": "机器学习 · 2026 春季",
+        "url": "https://speech.ee.ntu.edu.tw/~hylee/ml/2026-spring.php"
+      },
+      {
+        "title": "生成式 AI 与机器学习 · 2025 秋季",
+        "url": "https://speech.ee.ntu.edu.tw/~hylee/GenAI-ML/2025-fall.php"
+      },
+      {
+        "title": "机器学习 · 2025 春季",
+        "url": "https://speech.ee.ntu.edu.tw/~hylee/ml/2025-spring.php"
+      }
+    ]
+  }
+}

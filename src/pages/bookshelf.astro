@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { isEnglish, languageText } from '../utils/site-language';
+import interests from '../data/interests.json';
+import descriptions from '../data/library-english.json';
+import social from '../data/hobby-social.json';
+
+const english = isEnglish(Astro.url.pathname);
+const t = languageText(Astro.url.pathname);
+const englishDescriptions: Record<string, string> = descriptions;
+type Entry = { url: string; title: string; date?: string };
+type LibrarySource = { id: string; name: string; url: string; category: string; description: string; links?: Entry[] };
+type Video = { title: string; url: string; id: string };
+const library: LibrarySource[] = interests.sources;
+const catalog: Record<string, Entry[]> = interests.catalog;
+function profileUrl(value: string, domain: string) {
+  try {
+    const url = new URL(value);
+    const matches = url.hostname === domain || url.hostname.endsWith(`.${domain}`);
+    return url.protocol === 'https:' && matches && !url.username && !url.password ? url.href : '';
+  } catch {
+    return '';
+  }
+}
+const profiles = [
+  { label: t('我的抖音', 'My Douyin'), url: profileUrl(social.douyin, 'douyin.com') },
+  { label: t('我的小红书', 'My Xiaohongshu'), url: profileUrl(social.xiaohongshu, 'xiaohongshu.com') },
+].filter((profile) => profile.url);
+const videos: Video[] = (social.videos as Video[]).filter((video) =>
+  profileUrl(video.url, 'douyin.com') && /^\d{15,22}$/.test(video.id));
+const categories = [
+  ['learning', t('深度学习', 'Deep learning')], ['universe', t('物理与宇宙', 'Physics and the universe')],
+  ['street-dance', t('街舞与 Urban 编舞', 'Street dance and urban choreography')],
+  ['fitness', t('运动健身', 'Fitness')], ['courses', t('课程与教程', 'Courses and tutorials')],
+];
+---
+
+<BaseLayout title={t('爱好', 'Interests')} description={t('按类别浏览街舞、健身、物理、课程和个人视频。', 'Explore dance, fitness, physics, courses, and selected personal videos.')}>
+  <main class="interests">
+    <header class="archive-header-shared">
+      <div class="archive-header-main"><h1 class="archive-title">{t('爱好', 'Interests')}</h1></div>
+      <div class="archive-copy"><p class="archive-subtitle">{t('常读的网站、练习资料和精选视频。', 'Reading, practice resources, and selected videos.')}</p></div>
+    </header>
+    <nav class="interest-nav" aria-label={t('爱好分类', 'Interest categories')}>
+      {categories.map(([id, label]) => <a href={`#reader-category-${id}`}>{label}</a>)}
+      <a href="#my-videos">{t('我的视频与主页', 'My videos and profiles')}</a>
+    </nav>
+
+    {categories.map(([id, label]) => (
+      <section class="interest-section" id={`reader-category-${id}`} aria-labelledby={`heading-${id}`}>
+        <h2 id={`heading-${id}`}>{label}</h2>
+        <div class="interest-grid">
+          {library.filter((source) => source.category === id).map((source) => {
+            const links = source.links ?? [];
+            const updates = (catalog[source.id] ?? []).filter((entry) => !links.some((link) => link.url === entry.url));
+            const entries = [...links, ...updates];
+            const description = english ? englishDescriptions[source.id] ?? source.description : source.description;
+            return (
+              <article class="interest-card">
+                <h3><a href={source.url}>{source.name}</a></h3>
+                <p>{description}</p>
+                {entries.length > 0 && <ul>
+                  {entries.map((entry) => <li>
+                    {entry.date && <time datetime={entry.date}>{entry.date}</time>}
+                    <a href={entry.url}>{entry.title}</a>
+                  </li>)}
+                </ul>}
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    ))}
+
+    <section class="interest-section" id="my-videos" aria-labelledby="my-videos-heading">
+      <h2 id="my-videos-heading">{t('我的视频与主页', 'My videos and profiles')}</h2>
+      {profiles.length > 0 && <div class="interest-nav">
+        {profiles.map(({ label, url }) => <a href={url} target="_blank" rel="noopener noreferrer">{label}</a>)}
+      </div>}
+      {videos.length > 0 && <div class="video-grid">
+        {videos.map((video) => (
+          <article class="interest-card">
+            <h3>{video.title}</h3>
+            <details data-video-preview>
+              <summary>{t('播放视频', 'Play video')}</summary>
+              <iframe title={video.title} data-player-src={`https://open.douyin.com/player/video?vid=${video.id}&autoplay=0`}
+                loading="lazy" allow="fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </details>
+            <a href={video.url} target="_blank" rel="noopener noreferrer">{t('在抖音打开', 'Open in Douyin')}</a>
+          </article>
+        ))}
+      </div>}
+      {!profiles.length && !videos.length && <p class="interest-empty">{t('尚未添加公开主页或精选视频。', 'No public profiles or selected videos have been added yet.')}</p>}
+    </section>
+  </main>
+</BaseLayout>
+
+<script>
+  document.addEventListener('toggle', (event) => {
+    const preview = event.target;
+    if (!(preview instanceof HTMLDetailsElement) || !preview.open || !preview.hasAttribute('data-video-preview')) return;
+    const player = preview.querySelector<HTMLIFrameElement>('iframe[data-player-src]');
+    if (player && !player.hasAttribute('src')) player.src = player.dataset.playerSrc ?? '';
+  }, true);
+</script>
+
+<style>
+  .interests {
+    width: min(100%, var(--layout-shell-width));
+    margin-inline: auto;
+    padding: var(--layout-page-top) var(--layout-page-gutter) var(--layout-page-bottom);
+    color: var(--paper-ink);
+    font: 1rem var(--font-body);
+  }
+  .archive-header-shared { margin-block-end: 1.35rem; }
+  .interests a { color: var(--paper-ink); text-underline-offset: .22em; overflow-wrap: anywhere; }
+  .interests a:hover, .interests a:focus-visible { color: var(--paper-accent); text-decoration: underline; }
+  .interest-nav { display: flex; flex-wrap: wrap; gap: .4rem .85rem; font-size: .85rem; margin-bottom: 1.25rem; }
+  .interest-nav a { color: var(--paper-accent); text-decoration: underline; }
+  .interest-section { border-top: 1px solid var(--paper-line); padding-block: 1.15rem; scroll-margin-top: 5.5rem; }
+  .interest-section h2 { margin: 0 0 .7rem; font: 650 1.3rem var(--font-page-heading); }
+  .interest-grid, .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .7rem; }
+  .interest-card { min-width: 0; border: 1px solid var(--paper-line); border-radius: 7px; padding: .72rem; }
+  .interest-card h3 { margin: 0 0 .25rem; font: 650 .97rem var(--font-page-heading); }
+  .interest-card p, .interest-empty { color: var(--paper-ink-soft); margin: .3rem 0; font-size: .87rem; line-height: 1.5; }
+  .interest-card ul { list-style: none; padding: 0; margin: .55rem 0 0; font-size: .8rem; }
+  .interest-card li { border-top: 1px solid var(--paper-line); padding: .3rem 0; }
+  .interest-card time { margin-inline-end: .38rem; color: var(--paper-ink-soft); }
+  .video-grid details { margin: .4rem 0; }
+  .video-grid summary { cursor: pointer; color: var(--paper-accent); }
+  .video-grid iframe { display: block; border: 0; width: 100%; max-width: 24rem; aspect-ratio: 9 / 16; }
+</style>

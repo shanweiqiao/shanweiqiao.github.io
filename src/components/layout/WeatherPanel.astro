@@ -1,0 +1,86 @@
+---
+import { weatherCities } from '../../data/weather-cities';
+import { languageText } from '../../utils/site-language';
+
+const t = languageText(Astro.url.pathname);
+const { expanded = false } = Astro.props;
+---
+
+<details class="workspace-panel" data-fixed-weather open={expanded}>
+  <summary>
+    <span>{t('时间与天气', 'Time and weather')}</span>
+    <time data-device-clock aria-label={t('设备当地时间', 'Device local time')}>--:--</time>
+  </summary>
+  <div class="panel-body">
+    <p class="device-date" data-device-date></p>
+    <ul class="weather-list">
+      {weatherCities.map((city, index) => (
+        <li data-weather-city={index}>
+          <div class="weather-place">
+            <span>{t(city.zh, city.en)}</span>
+            <span class="weather-temperature" data-weather-temperature>—</span>
+          </div>
+          <div class="weather-line">
+            <span data-weather-summary>{t('等待更新', 'Waiting for weather')}</span>
+            <time data-city-clock aria-label={t(`${city.zh}当地时间`, `Local time in ${city.en}`)}>--:--</time>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <a class="weather-source" href="https://open-meteo.com/">{t('天气资料 Open-Meteo', 'Weather by Open-Meteo')}</a>
+  </div>
+</details>
+
+<script>
+  import '../../utils/fixed-weather';
+</script>
+
+<style>
+  .workspace-panel {
+    border: 1px solid var(--paper-line);
+    border-radius: 8px;
+    background: linear-gradient(180deg, var(--paper-card-wash-top), var(--paper-card-wash-bottom));
+    color: var(--paper-ink);
+    font: .82rem var(--font-body);
+  }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .35rem;
+    padding: .6rem .65rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  summary > span { white-space: nowrap; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--paper-accent); margin-inline-start: auto; font-weight: 400; }
+  .workspace-panel[open] summary::after { content: '−'; }
+  summary time {
+    font-family: var(--font-meta);
+    font-size: .95rem;
+    color: var(--paper-accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .panel-body { padding: 0 .6rem .65rem; }
+  .device-date {
+    margin: .15rem 0 .35rem;
+    color: var(--paper-ink-soft);
+    font-size: .72rem;
+    line-height: 1.55;
+  }
+  .weather-list { list-style: none; padding: 0; margin: 0; }
+  .weather-list li { padding-block: .4rem; border-top: 1px solid var(--paper-line); }
+  .weather-place, .weather-line { display: flex; justify-content: space-between; align-items: baseline; gap: .35rem; }
+  .weather-place span:first-child { font-weight: 600; }
+  .weather-temperature { color: var(--paper-accent); white-space: nowrap; }
+  .weather-line { color: var(--paper-ink-soft); font-size: .71rem; line-height: 1.45; }
+  .weather-line time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .weather-source {
+    display: inline-block;
+    margin-top: .4rem;
+    color: var(--paper-ink-soft);
+    font-size: .68rem;
+    text-underline-offset: .18em;
+  }
+</style>
