@@ -48,10 +48,6 @@ module = "projects"
 label = "爱好"
 href = "/bookshelf/"
 
-[[config.topNav.links]]
-label = "天气"
-href = "/weather/"
-
 [config.home]
 doing = []
 navigation = []

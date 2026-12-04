@@ -2,14 +2,13 @@
 import { getCollection } from 'astro:content';
 import Home from '../index.astro';
 import Bookshelf from '../bookshelf.astro';
-import Weather from '../weather.astro';
 import Projects from '../../modules/routes/projects-index.astro';
 import Project from '../../modules/routes/project-detail.astro';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects', ({ id, data }) => id !== 'index' && !data.draft);
   return [
-    ...[undefined, 'bookshelf', 'weather', 'projects'].map(
+    ...[undefined, 'bookshelf', 'projects'].map(
       (page) => ({ params: { page }, props: { project: undefined } }),
     ),
     ...projects.map((project) => ({ params: { page: `projects/${project.id}` }, props: { project } })),
@@ -17,7 +16,7 @@ export async function getStaticPaths() {
 }
 
 const pages = {
-  bookshelf: Bookshelf, weather: Weather, projects: Projects,
+  bookshelf: Bookshelf, projects: Projects,
 };
 const { page } = Astro.params;
 const { project } = Astro.props;

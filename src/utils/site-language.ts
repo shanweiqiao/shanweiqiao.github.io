@@ -1,5 +1,5 @@
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const localizedPages = /^\/(?:projects(?:\/[^/]+)?|bookshelf|weather)(?:\/)?$/;
+const localizedPages = /^\/(?:projects(?:\/[^/]+)?|bookshelf)(?:\/)?$/;
 
 export function sitePath(pathname: string) {
   return base && (pathname === base || pathname.startsWith(`${base}/`))

@@ -88,7 +88,7 @@ function linkMatchesModule(href: string, moduleId: NavfolioPageModuleId, moduleR
 }
 
 const englishNavigation: Record<string, string> = {
-  '/': 'Home', '/projects/': 'Projects', '/bookshelf/': 'Interests', '/weather/': 'Weather',
+  '/': 'Home', '/projects/': 'Projects', '/bookshelf/': 'Interests',
 };
 
 export async function getTopNavLinks(pathname = '/') {

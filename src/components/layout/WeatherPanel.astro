@@ -3,10 +3,9 @@ import { weatherCities } from '../../data/weather-cities';
 import { languageText } from '../../utils/site-language';
 
 const t = languageText(Astro.url.pathname);
-const { expanded = false } = Astro.props;
 ---
 
-<details class="workspace-panel" data-fixed-weather open={expanded}>
+<details class="workspace-panel" data-fixed-weather>
   <summary>
     <span>{t('时间与天气', 'Time and weather')}</span>
     <time data-device-clock aria-label={t('设备当地时间', 'Device local time')}>--:--</time>

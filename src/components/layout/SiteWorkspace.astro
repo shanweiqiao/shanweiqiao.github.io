@@ -1,15 +1,14 @@
 ---
 import WeatherPanel from './WeatherPanel.astro';
-import { languageText, sitePath } from '../../utils/site-language';
+import { languageText } from '../../utils/site-language';
 
 const t = languageText(Astro.url.pathname);
-const isWeatherPage = /^(?:\/en)?\/weather\/?$/.test(sitePath(Astro.url.pathname));
 ---
 
-<div class:list={['site-workspace', { 'only-content': isWeatherPage }]}>
-  {!isWeatherPage && <aside class="weather-rail" aria-label={t('时间与天气', 'Time and weather')}>
+<div class="site-workspace">
+  <aside class="weather-rail" aria-label={t('时间与天气', 'Time and weather')}>
     <WeatherPanel />
-  </aside>}
+  </aside>
   <div class="workspace-content"><slot /></div>
 </div>
 
@@ -43,7 +42,6 @@ const isWeatherPage = /^(?:\/en)?\/weather\/?$/.test(sitePath(Astro.url.pathname
       padding-inline: 0;
       padding-block-start: 4.8rem;
     }
-    .site-workspace.only-content { grid-template-areas: "content"; }
     .site-workspace .workspace-content > :global(main) { padding-block-start: 1.65rem; }
     .weather-rail {
       position: static;
