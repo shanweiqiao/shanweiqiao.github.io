@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { isEnglish, languageText } from '../utils/site-language';
+import { Play } from 'lucide-astro';
+import { isEnglish, languageText, siteLink } from '../utils/site-language';
 import interests from '../data/interests.json';
 import descriptions from '../data/library-english.json';
 import social from '../data/hobby-social.json';
@@ -10,7 +11,16 @@ const t = languageText(Astro.url.pathname);
 const englishDescriptions: Record<string, string> = descriptions;
 type Entry = { url: string; title: string; date?: string };
 type LibrarySource = { id: string; name: string; url: string; category: string; description: string; links?: Entry[] };
-type Video = { title: string; url: string; id: string };
+type Video = {
+  title: string;
+  url: string;
+  id: string;
+  publishedAt?: string;
+  description?: { zh: string; en: string };
+  cover?: string;
+  width?: number;
+  height?: number;
+};
 const library: LibrarySource[] = interests.sources;
 const catalog: Record<string, Entry[]> = interests.catalog;
 function profileUrl(value: string, domain: string) {
@@ -26,8 +36,9 @@ const profiles = [
   { label: t('我的抖音', 'My Douyin'), url: profileUrl(social.douyin, 'douyin.com') },
   { label: t('我的小红书', 'My Xiaohongshu'), url: profileUrl(social.xiaohongshu, 'xiaohongshu.com') },
 ].filter((profile) => profile.url);
-const videos: Video[] = (social.videos as Video[]).filter((video) =>
-  profileUrl(video.url, 'douyin.com') && /^\d{15,22}$/.test(video.id));
+const videos = (social.videos as Video[])
+  .filter((video) => profileUrl(video.url, 'douyin.com') && /^\d{15,22}$/.test(video.id))
+  .sort((a, b) => (Date.parse(b.publishedAt ?? '') || 0) - (Date.parse(a.publishedAt ?? '') || 0));
 const categories = [
   ['learning', t('深度学习', 'Deep learning')], ['universe', t('物理与宇宙', 'Physics and the universe')],
   ['street-dance', t('街舞与 Urban 编舞', 'Street dance and urban choreography')],
@@ -35,7 +46,7 @@ const categories = [
 ];
 ---
 
-<BaseLayout title={t('爱好', 'Interests')} description={t('按类别浏览街舞、健身、物理、课程和个人视频。', 'Explore dance, fitness, physics, courses, and selected personal videos.')}>
+<BaseLayout title={t('爱好', 'Interests')} description={t('深度学习博客、街舞视频、健身、物理与课程收藏。', 'Explore deep-learning blogs, dance videos, fitness, physics, and courses.')}>
   <main class="interests">
     <header class="archive-header-shared">
       <div class="archive-header-main"><h1 class="archive-title">{t('爱好', 'Interests')}</h1></div>
@@ -61,6 +72,7 @@ const categories = [
                 <p>{description}</p>
                 {entries.length > 0 && <ul>
                   {entries.map((entry) => <li>
+                    {id === 'learning' && links.includes(entry) && <span class="interest-pick">{t('代表作', 'Selected')}</span>}
                     {entry.date && <time datetime={entry.date}>{entry.date}</time>}
                     <a href={entry.url}>{entry.title}</a>
                   </li>)}
@@ -81,11 +93,19 @@ const categories = [
         {videos.map((video) => (
           <article class="interest-card">
             <h3>{video.title}</h3>
-            <details data-video-preview>
-              <summary>{t('播放视频', 'Play video')}</summary>
-              <iframe title={video.title} data-player-src={`https://open.douyin.com/player/video?vid=${video.id}&autoplay=0`}
-                loading="lazy" allow="fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-            </details>
+            {video.publishedAt && <time datetime={video.publishedAt}>{video.publishedAt.slice(0, 10)}</time>}
+            {video.description && <p>{t(video.description.zh, video.description.en)}</p>}
+            <div class="video-preview" style={video.width && video.height ? `--video-aspect-ratio: ${video.width} / ${video.height}` : undefined}>
+              <button type="button" class="video-cover" data-video-play
+                aria-label={t(`播放「${video.title}」`, `Play “${video.title}”`)}>
+                {video.cover && <img src={siteLink(`/images/douyin-covers/${video.cover}`)} alt="" loading="lazy" decoding="async" />}
+                <span class="video-play-icon"><Play size={24} fill="currentColor" aria-hidden="true" /></span>
+              </button>
+              <template data-video-player>
+                <iframe title={video.title} src={`https://open.douyin.com/player/video?vid=${video.id}&autoplay=1`}
+                  allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              </template>
+            </div>
             <a href={video.url} target="_blank" rel="noopener noreferrer">{t('在抖音打开', 'Open in Douyin')}</a>
           </article>
         ))}
@@ -96,12 +116,14 @@ const categories = [
 </BaseLayout>
 
 <script>
-  document.addEventListener('toggle', (event) => {
-    const preview = event.target;
-    if (!(preview instanceof HTMLDetailsElement) || !preview.open || !preview.hasAttribute('data-video-preview')) return;
-    const player = preview.querySelector<HTMLIFrameElement>('iframe[data-player-src]');
-    if (player && !player.hasAttribute('src')) player.src = player.dataset.playerSrc ?? '';
-  }, true);
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const preview = event.target.closest('[data-video-play]')?.parentElement;
+    const player = preview?.querySelector<HTMLTemplateElement>('template[data-video-player]')?.content.querySelector('iframe');
+    if (!preview || !player) return;
+    preview.replaceChildren(player);
+    player.focus({ preventScroll: true });
+  });
 </script>
 
 <style>
@@ -125,8 +147,43 @@ const categories = [
   .interest-card p, .interest-empty { color: var(--paper-ink-soft); margin: .3rem 0; font-size: .87rem; line-height: 1.5; }
   .interest-card ul { list-style: none; padding: 0; margin: .55rem 0 0; font-size: .8rem; }
   .interest-card li { border-top: 1px solid var(--paper-line); padding: .3rem 0; }
-  .interest-card time { margin-inline-end: .38rem; color: var(--paper-ink-soft); }
-  .video-grid details { margin: .4rem 0; }
-  .video-grid summary { cursor: pointer; color: var(--paper-accent); }
-  .video-grid iframe { display: block; border: 0; width: 100%; max-width: 24rem; aspect-ratio: 9 / 16; }
+  .interest-card time, .interest-pick { margin-inline-end: .38rem; color: var(--paper-ink-soft); }
+  .video-grid { align-items: start; }
+  .video-grid time { font-size: .8rem; }
+  .video-preview {
+    width: 100%;
+    max-width: 24rem;
+    margin-block: .5rem;
+    aspect-ratio: var(--video-aspect-ratio, 9 / 16);
+  }
+  .video-preview iframe, .video-cover {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: .35rem;
+  }
+  .video-cover {
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: 0;
+    background: #171717;
+    color: #fff;
+    cursor: pointer;
+  }
+  .video-cover:focus-visible { outline: 2px solid var(--paper-accent); outline-offset: 3px; }
+  .video-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .video-play-icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid #fff8;
+    border-radius: 50%;
+    background: #171717b3;
+  }
+  .video-cover:hover .video-play-icon, .video-cover:focus-visible .video-play-icon { background: #171717ed; }
 </style>

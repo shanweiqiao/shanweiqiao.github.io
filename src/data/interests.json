@@ -3,63 +3,159 @@
     {
       "id": "spaces",
       "name": "科学空间 · 苏剑林",
-      "category": "learning",
-      "description": "深度学习、模型架构与数学推导",
       "url": "https://spaces.ac.cn/",
-      "feed": "https://spaces.ac.cn/feed/",
-      "zone": "Asia/Shanghai"
+      "category": "learning",
+      "description": "深度学习、模型架构与数学推导"
     },
     {
       "id": "lil-log",
       "name": "Lil’Log · Lilian Weng",
-      "category": "learning",
-      "description": "大语言模型、强化学习与 AI 安全综述",
       "url": "https://lilianweng.github.io/",
-      "feed": "https://lilianweng.github.io/index.xml",
-      "zone": "America/Los_Angeles"
+      "category": "learning",
+      "description": "大语言模型、强化学习与 AI 安全综述"
     },
     {
       "id": "ahead-of-ai",
       "name": "Ahead of AI · Sebastian Raschka",
-      "category": "learning",
-      "description": "大模型架构、开源实现与论文解读",
       "url": "https://magazine.sebastianraschka.com/",
-      "feed": "https://magazine.sebastianraschka.com/feed",
-      "zone": "America/Chicago"
+      "category": "learning",
+      "description": "大模型架构、开源实现与论文解读"
     },
     {
       "id": "jay-alammar",
       "name": "Language Models & Co. · Jay Alammar",
-      "category": "learning",
-      "description": "用图解释 Transformer、语言模型与嵌入",
       "url": "https://newsletter.languagemodels.co/",
-      "feed": "https://newsletter.languagemodels.co/feed",
-      "zone": "America/Toronto"
+      "category": "learning",
+      "description": "用图解释 Transformer、语言模型与嵌入"
+    },
+    {
+      "id": "cameron-wolfe",
+      "name": "Deep (Learning) Focus · Cameron R. Wolfe",
+      "url": "https://cameronrwolfe.substack.com/",
+      "category": "learning",
+      "description": "从 PyTorch 实现拆解 MoE 路由、负载均衡、预训练与强化学习",
+      "links": [
+        {
+          "title": "nanoMoE: Mixture-of-Experts LLMs from Scratch in PyTorch",
+          "url": "https://cameronrwolfe.substack.com/p/nano-moe"
+        }
+      ]
+    },
+    {
+      "id": "jay-mody",
+      "name": "Jay Mody",
+      "url": "https://jaykmody.com/",
+      "category": "learning",
+      "description": "投机采样、解码复杂度与从零实现 GPT，附算法推导和代码",
+      "links": [
+        {
+          "title": "Speculative Sampling",
+          "url": "https://jaykmody.com/blog/speculative-sampling/"
+        }
+      ]
+    },
+    {
+      "id": "desh-raj",
+      "name": "Desh Raj",
+      "url": "https://desh2608.github.io/blog/",
+      "category": "learning",
+      "description": "流式语音识别、实时语音大模型与多人语音，推导 CTC、Transducer 和 Decoder-only 的差异",
+      "links": [
+        {
+          "title": "Are Decoder-only Models the Future of Streaming ASR?",
+          "url": "https://desh2608.github.io/2025-10-27-decoder-only-asr/"
+        }
+      ]
+    },
+    {
+      "id": "tim-dettmers",
+      "name": "Tim Dettmers",
+      "url": "https://timdettmers.com/",
+      "category": "learning",
+      "description": "从数值误差与激活异常值分析低比特量化、混合精度和 GPU 显存",
+      "links": [
+        {
+          "title": "LLM.int8() and Emergent Features",
+          "url": "https://timdettmers.com/2022/08/17/llm-int8-and-emergent-features/"
+        }
+      ]
+    },
+    {
+      "id": "horace-he",
+      "name": "Horace He",
+      "url": "https://horace.io/",
+      "category": "learning",
+      "description": "PyTorch 编译与 GPU 性能分析，拆解算力、显存带宽和算子启动开销",
+      "links": [
+        {
+          "title": "Making Deep Learning Go Brrrr From First Principles",
+          "url": "https://horace.io/brrr_intro.html"
+        },
+        {
+          "title": "Research on PyTorch and GPU Kernel Optimization",
+          "url": "https://horace.io/research.html"
+        }
+      ]
+    },
+    {
+      "id": "nathan-lambert",
+      "name": "Interconnects · Nathan Lambert",
+      "url": "https://www.interconnects.ai/",
+      "category": "learning",
+      "description": "开源大模型后训练、偏好优化与 RLVR，结合 Tülu、Olmo 等公开实验",
+      "links": [
+        {
+          "title": "5 Useful Things You'll Learn in My Post-training Textbook",
+          "url": "https://www.interconnects.ai/p/5-useful-things-youll-learn-in-my"
+        }
+      ]
+    },
+    {
+      "id": "eugene-yan",
+      "name": "Eugene Yan",
+      "url": "https://eugeneyan.com/writing",
+      "category": "learning",
+      "description": "大模型评测、检索与推荐系统，拆解数据质量、缓存和生产环境的取舍",
+      "links": [
+        {
+          "title": "Patterns for Building LLM-based Systems & Products",
+          "url": "https://eugeneyan.com/writing/llm-patterns"
+        }
+      ]
+    },
+    {
+      "id": "chip-huyen",
+      "name": "Chip Huyen",
+      "url": "https://huyenchip.com/blog/",
+      "category": "learning",
+      "description": "大模型采样、测试时计算、约束解码与生产推理系统",
+      "links": [
+        {
+          "title": "Generation Configurations: Temperature, Top-k, Top-p, and Test Time Compute",
+          "url": "https://huyenchip.com/2024/01/16/sampling.html"
+        }
+      ]
     },
     {
       "id": "quanta",
       "name": "Quanta Magazine · 物理栏目",
-      "category": "universe",
-      "description": "基础物理、宇宙学与数学的长篇报道",
       "url": "https://www.quantamagazine.org/physics/",
-      "feed": "https://www.quantamagazine.org/physics/feed/",
-      "zone": "America/New_York"
+      "category": "universe",
+      "description": "基础物理、宇宙学与数学的长篇报道"
     },
     {
       "id": "one-universe",
       "name": "One Universe at a Time · Brian Koberlein",
-      "category": "universe",
-      "description": "天文学、恒星、星系与宇宙学",
       "url": "https://briankoberlein.com/",
-      "feed": "https://briankoberlein.com/index.xml",
-      "zone": "America/New_York"
+      "category": "universe",
+      "description": "天文学、恒星、星系与宇宙学"
     },
     {
       "id": "tianbao",
       "name": "Tianbao · 天宝",
+      "url": "https://search.bilibili.com/all?keyword=%E5%A4%A9%E5%AE%9D%E7%BC%96%E8%88%9E",
       "category": "street-dance",
       "description": "Urban 编舞与课堂练习 · 作品检索",
-      "url": "https://search.bilibili.com/all?keyword=%E5%A4%A9%E5%AE%9D%E7%BC%96%E8%88%9E",
       "links": [
         {
           "title": "《Throw a Fit》编舞检索",
@@ -74,9 +170,9 @@
     {
       "id": "yebai",
       "name": "野白",
+      "url": "https://search.bilibili.com/all?keyword=%E9%87%8E%E7%99%BD%E7%BC%96%E8%88%9E",
       "category": "street-dance",
       "description": "Urban 编舞与课堂片段 · 作品检索",
-      "url": "https://search.bilibili.com/all?keyword=%E9%87%8E%E7%99%BD%E7%BC%96%E8%88%9E",
       "links": [
         {
           "title": "《Only One》编舞课 · HeyGirls",
@@ -91,9 +187,9 @@
     {
       "id": "feixian",
       "name": "飞现",
+      "url": "https://space.bilibili.com/1023583262",
       "category": "street-dance",
       "description": "飞现的 B 站主页、齐舞作品与翻跳",
-      "url": "https://space.bilibili.com/1023583262",
       "links": [
         {
           "title": "《关于老师、关于校园、关于青春》齐舞",
@@ -108,9 +204,9 @@
     {
       "id": "steezy",
       "name": "STEEZY Blog",
+      "url": "https://www.steezy.co/blog",
       "category": "street-dance",
       "description": "街舞基本功、律动和独立练习",
-      "url": "https://www.steezy.co/blog",
       "links": [
         {
           "title": "Hip Hop 入门 · 节拍、律动与动作",
@@ -129,9 +225,9 @@
     {
       "id": "fhylin",
       "name": "Fhylin 飞霖 · 街舞教学",
+      "url": "https://space.bilibili.com/1507802217",
       "category": "street-dance",
       "description": "中文 Hip Hop 基础与身体运用",
-      "url": "https://space.bilibili.com/1507802217",
       "links": [
         {
           "title": "Hip Hop 基础 · 跟着街舞片段练身体运用",
@@ -142,9 +238,9 @@
     {
       "id": "one-million",
       "name": "1MILLION Dance Studio",
+      "url": "https://www.youtube.com/@1MILLION_Dance_Studio",
       "category": "street-dance",
       "description": "首尔舞室的编舞、课堂与作品示范",
-      "url": "https://www.youtube.com/@1MILLION_Dance_Studio",
       "links": [
         {
           "title": "浏览编舞与课堂视频",
@@ -155,9 +251,9 @@
     {
       "id": "danceusa",
       "name": "Dance/USA · 舞者健康",
+      "url": "https://www.danceusa.org/informational-papers",
       "category": "street-dance",
       "description": "长期训练、交叉训练和舞者体能",
-      "url": "https://www.danceusa.org/informational-papers",
       "links": [
         {
           "title": "舞者交叉训练视频",
@@ -172,9 +268,9 @@
     {
       "id": "ace-exercises",
       "name": "ACE 动作库",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/",
       "category": "fitness",
       "description": "按身体部位、器械和难度查动作与示范",
-      "url": "https://www.acefitness.org/resources/everyone/exercise-library/",
       "links": [
         {
           "title": "初学者动作库",
@@ -189,9 +285,9 @@
     {
       "id": "stronglifts",
       "name": "Stronglifts · 5×5",
+      "url": "https://stronglifts.com/stronglifts-5x5/",
       "category": "fitness",
       "description": "入门杠铃力量训练计划、每周安排和进阶方式",
-      "url": "https://stronglifts.com/stronglifts-5x5/",
       "links": [
         {
           "title": "快速开始 · 训练 A / B",
@@ -206,11 +302,9 @@
     {
       "id": "stronger-by-science",
       "name": "Stronger by Science",
+      "url": "https://www.strongerbyscience.com/",
       "category": "fitness",
       "description": "力量训练、增肌与训练量研究解读",
-      "url": "https://www.strongerbyscience.com/",
-      "feed": "https://www.strongerbyscience.com/feed/",
-      "zone": "America/New_York",
       "links": [
         {
           "title": "系统力量训练指南",
@@ -221,9 +315,9 @@
     {
       "id": "acsm-strength",
       "name": "ACSM · 力量训练指南",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41843416/",
       "category": "fitness",
       "description": "美国运动医学会的成人抗阻训练立场文件",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41843416/",
       "links": [
         {
           "title": "五个训练计划要点 · 图解 PDF",
@@ -234,11 +328,9 @@
     {
       "id": "meal-prep-manual",
       "name": "The Meal Prep Manual",
+      "url": "https://mealprepmanual.com/",
       "category": "fitness",
       "description": "可批量备餐的食谱，标注份量与营养信息",
-      "url": "https://mealprepmanual.com/",
-      "feed": "https://mealprepmanual.com/feed/",
-      "zone": "America/Chicago",
       "links": [
         {
           "title": "按食材和菜式找健身餐",
@@ -253,9 +345,9 @@
     {
       "id": "mofan",
       "name": "莫烦 Python",
+      "url": "https://mofanpy.com/",
       "category": "courses",
       "description": "Python、机器学习与 PyTorch 中文实操",
-      "url": "https://mofanpy.com/",
       "links": [
         {
           "title": "交互式学 Python",
@@ -274,11 +366,9 @@
     {
       "id": "hylee",
       "name": "李宏毅 · 台大课程",
-      "category": "courses",
-      "description": "机器学习、生成式 AI 与深度学习公开课",
       "url": "https://speech.ee.ntu.edu.tw/~hylee/index.php",
-      "type": "courses",
-      "zone": "Asia/Taipei"
+      "category": "courses",
+      "description": "机器学习、生成式 AI 与深度学习公开课"
     }
   ],
   "catalog": {
@@ -348,6 +438,125 @@
         "title": "The Illustrated GPT-OSS",
         "url": "https://newsletter.languagemodels.co/p/the-illustrated-gpt-oss",
         "date": "2025-08-19"
+      }
+    ],
+    "cameron-wolfe": [
+      {
+        "title": "Score Centering: Understanding and Fixing Instability in RL",
+        "url": "https://cameronrwolfe.substack.com/p/score-centering",
+        "date": "2026-11-09"
+      },
+      {
+        "title": "Evaluating Agents on Highly Subjective Tasks",
+        "url": "https://cameronrwolfe.substack.com/p/subjective-evals",
+        "date": "2026-10-21"
+      },
+      {
+        "title": "Notes on NVIDIA Nemotron",
+        "url": "https://cameronrwolfe.substack.com/p/nemotron",
+        "date": "2026-09-28"
+      }
+    ],
+    "jay-mody": [
+      {
+        "title": "Speculative Sampling",
+        "url": "https://jaykmody.com/blog/speculative-sampling/",
+        "date": "2023-02-08"
+      },
+      {
+        "title": "GPT in 60 Lines of NumPy",
+        "url": "https://jaykmody.com/blog/gpt-from-scratch/",
+        "date": "2023-01-30"
+      },
+      {
+        "title": "Numerically Stable Softmax and Cross Entropy",
+        "url": "https://jaykmody.com/blog/stable-softmax/",
+        "date": "2022-12-15"
+      }
+    ],
+    "desh-raj": [
+      {
+        "title": "Dissecting GPT-Live",
+        "url": "https://desh2608.github.io/2026-09-11-dissecting-gpt-live/",
+        "date": "2026-09-11"
+      },
+      {
+        "title": "Notes from the Ultra-scale Playbook",
+        "url": "https://desh2608.github.io/2025-10-30-ultrascale-notes/",
+        "date": "2025-10-30"
+      },
+      {
+        "title": "Are Decoder-only Models the Future of Streaming ASR?",
+        "url": "https://desh2608.github.io/2025-10-27-decoder-only-asr/",
+        "date": "2025-10-27"
+      }
+    ],
+    "tim-dettmers": [
+      {
+        "title": "dlab Open Source Week: Frontier AI on Your Own Hardware",
+        "url": "https://timdettmers.com/2026/09/21/dlab-open-source-week/",
+        "date": "2026-09-21"
+      },
+      {
+        "title": "My Journey Towards Coding Agents: Building SERA",
+        "url": "https://timdettmers.com/2026/01/27/building-open-coding-agent-sera/",
+        "date": "2026-01-27"
+      },
+      {
+        "title": "Use Agents or Be Left Behind? A Personal Guide to Automating Your Own Work",
+        "url": "https://timdettmers.com/2026/01/13/use-agents-or-be-left-behind/",
+        "date": "2026-01-13"
+      }
+    ],
+    "nathan-lambert": [
+      {
+        "title": "Podcast #21: Amazon's Ergo Open Model, US-China Gap Check-In, Escalating Geopolitics, and 2027 RSI Predictions",
+        "url": "https://www.interconnects.ai/p/podcast-21-amazons-ergo-open-model",
+        "date": "2026-12-02"
+      },
+      {
+        "title": "My recent talks on the state of post-training & open models",
+        "url": "https://www.interconnects.ai/p/my-recent-talks-on-the-state-of-post",
+        "date": "2026-11-30"
+      },
+      {
+        "title": "Open-source AI without Jensen",
+        "url": "https://www.interconnects.ai/p/open-source-ai-without-jensen",
+        "date": "2026-11-14"
+      }
+    ],
+    "eugene-yan": [
+      {
+        "title": "Lessons from 12 Evals: Where They Break and What to Measure Instead",
+        "url": "https://eugeneyan.com/writing/public-evals",
+        "date": "2026-11-22"
+      },
+      {
+        "title": "AI Engineer 2026 - Using LLMs to Secure Source Code",
+        "url": "https://eugeneyan.com/speaking/aie-2026",
+        "date": "2026-06-30"
+      },
+      {
+        "title": "Patterns for Building Cybersecurity Evals",
+        "url": "https://eugeneyan.com/writing/cybersecurity-evals",
+        "date": "2026-06-21"
+      }
+    ],
+    "chip-huyen": [
+      {
+        "title": "Common pitfalls when building generative AI applications",
+        "url": "https://huyenchip.com//2025/01/16/ai-engineering-pitfalls.html",
+        "date": "2025-01-16"
+      },
+      {
+        "title": "Agents",
+        "url": "https://huyenchip.com//2025/01/07/agents.html",
+        "date": "2025-01-07"
+      },
+      {
+        "title": "Building A Generative AI Platform",
+        "url": "https://huyenchip.com//2024/07/25/genai-platform.html",
+        "date": "2024-07-25"
       }
     ],
     "quanta": [
